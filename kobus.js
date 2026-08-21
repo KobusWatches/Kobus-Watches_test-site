@@ -77,3 +77,61 @@ if (!reduceMotion) {
   window.addEventListener('resize', requestParallax, { passive: true });
   applyParallax();
 }
+
+/* About page — team bio modal (no-op on pages without #team-modal) */
+const teamModal = document.getElementById('team-modal');
+if (teamModal) {
+  const teamModalPanel = teamModal.querySelector('.team-modal-panel');
+  const teamModalAvatar = document.getElementById('team-modal-avatar');
+  const teamModalName = document.getElementById('team-modal-name');
+  const teamModalRole = document.getElementById('team-modal-role');
+  const teamModalBio = document.getElementById('team-modal-bio');
+  const teamModalLink = document.getElementById('team-modal-link');
+  let lastTeamTrigger = null;
+
+  function openTeamModal(card) {
+    lastTeamTrigger = card;
+    teamModalAvatar.innerHTML = card.querySelector('.team-avatar').innerHTML;
+    teamModalName.textContent = card.dataset.name;
+    teamModalRole.textContent = card.dataset.role;
+    teamModalBio.textContent = card.dataset.bio;
+    if (card.dataset.url) {
+      teamModalLink.href = card.dataset.url;
+      teamModalLink.style.display = 'inline-flex';
+    } else {
+      teamModalLink.style.display = 'none';
+    }
+    teamModal.classList.add('is-open');
+    teamModal.setAttribute('aria-hidden', 'false');
+    teamModalPanel.querySelector('.team-modal-close').focus();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTeamModal() {
+    teamModal.classList.remove('is-open');
+    teamModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTeamTrigger) lastTeamTrigger.focus();
+  }
+
+  document.querySelectorAll('.team-card').forEach((card) => {
+    card.addEventListener('click', () => openTeamModal(card));
+  });
+  teamModal.querySelectorAll('[data-close]').forEach((el) => {
+    el.addEventListener('click', closeTeamModal);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && teamModal.classList.contains('is-open')) closeTeamModal();
+  });
+}
+
+/* Signup page — guard against double-submit while the browser navigates
+   to Mailchimp's confirmation page (no-op on pages without #signup-form) */
+const signupForm = document.getElementById('signup-form');
+if (signupForm) {
+  signupForm.addEventListener('submit', () => {
+    const btn = signupForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Signing you up…';
+  });
+}

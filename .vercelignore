@@ -1,0 +1,62 @@
+# Files tracked in git for editing/history but not part of the public site.
+# Vercel deploys the whole repo as static files with no build step, so
+# anything not listed here is a publicly reachable URL — keep this in sync
+# with what index/about/blog/signup/journal actually <img src>/link to.
+
+# Internal tooling & docs — not part of the site
+CLAUDE.md
+serve.mjs
+screenshot.mjs
+screenshot.py
+package.json
+package-lock.json
+
+# Personal photos never linked from any page (the used one is
+# brand_assets/Website foto Mathieu.JPG, and the used family portrait is
+# brand_assets/processed/opa-kobus-portrait-bw.jpg)
+Opa foto.JPG
+Opa_website.png
+
+# Mailchimp template — not a page on the site
+email/welcome-email.html
+
+# --- brand_assets: raw/legacy files not referenced by any page ---
+brand_assets/KOBUS_LOGO_BLK (1).ai
+brand_assets/TRAP_Hôtel Tassel.jpg
+brand_assets/Case_Pictogram.png
+brand_assets/Development.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_01.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_02.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_03.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_04.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_05.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_06.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_07.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_08.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_09.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_10.png
+brand_assets/Kobus_Brand_Assets_Web_Pagina_11.png
+brand_assets/Logo Kobus Watches IG.png
+brand_assets/Movement_pictogram.png
+brand_assets/Visual_Brand asset_Pagina_1.png
+brand_assets/Visual_Brand asset_Pagina_2.png
+brand_assets/Visual_Brand asset_Pagina_3.png
+brand_assets/Visual_Brand asset_Pagina_4.png
+brand_assets/Visual_Brand asset_Pagina_5.png
+brand_assets/Visual_Brand asset_Pagina_6.png
+brand_assets/Visual_icon 8.jpeg
+brand_assets/Visual_image 7.jpg
+brand_assets/Watch hands .png
+brand_assets/finishing_pictogram.png
+brand_assets/art_nouveau_reference/
+brand_assets/processed/balcony-ironwork-bw.jpg
+brand_assets/processed/facade-detail.jpg
+brand_assets/processed/hero-facade.jpg
+brand_assets/processed/journal-thumb-case.jpg
+brand_assets/processed/journal-thumb-movement.jpg
+brand_assets/processed/kobus-wordmark-black.png
+brand_assets/processed/metro-canopy-bw.jpg
+brand_assets/processed/old-england.jpg
+brand_assets/processed/stained-glass.jpg
+brand_assets/processed/tassel-facade.jpg
+brand_assets/processed/tassel-stairway.jpg

@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sign up — Kobus</title>
 <meta name="description" content="Released when ready. Sign up for Kobus development notes and first access to the launch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kobuswatches.com/signup.html">
+<meta property="og:title" content="Sign up — Kobus">
+<meta property="og:description" content="Released when ready. Sign up for Kobus development notes and first access to the launch.">
+<meta property="og:image" content="https://kobuswatches.com/brand_assets/processed/ironwork-detail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign up — Kobus">
+<meta name="twitter:description" content="Released when ready. Sign up for Kobus development notes and first access to the launch.">
+<meta name="twitter:image" content="https://kobuswatches.com/brand_assets/processed/ironwork-detail.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,16 +116,6 @@
 </footer>
 
 <script src="kobus.js"></script>
-<script>
-  // Native validation gates the submit; this only guards against double clicks
-  // while the browser navigates to Mailchimp's confirmation page.
-  const form = document.getElementById('signup-form');
-  form.addEventListener('submit', () => {
-    const btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.textContent = 'Signing you up…';
-  });
-</script>
 
 </body>
 </html>

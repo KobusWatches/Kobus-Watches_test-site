@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>About — Kobus</title>
 <meta name="description" content="A new workshop in Brussels. Kobus makes design-led watches, shaped by Art Nouveau architecture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kobuswatches.com/about.html">
+<meta property="og:title" content="About — Kobus">
+<meta property="og:description" content="A new workshop in Brussels. Kobus makes design-led watches, shaped by Art Nouveau architecture.">
+<meta property="og:image" content="https://kobuswatches.com/brand_assets/processed/solvay-interior.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About — Kobus">
+<meta name="twitter:description" content="A new workshop in Brussels. Kobus makes design-led watches, shaped by Art Nouveau architecture.">
+<meta name="twitter:image" content="https://kobuswatches.com/brand_assets/processed/solvay-interior.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,51 +210,6 @@
 </footer>
 
 <script src="kobus.js"></script>
-<script>
-  const teamModal = document.getElementById('team-modal');
-  const teamModalPanel = teamModal.querySelector('.team-modal-panel');
-  const teamModalAvatar = document.getElementById('team-modal-avatar');
-  const teamModalName = document.getElementById('team-modal-name');
-  const teamModalRole = document.getElementById('team-modal-role');
-  const teamModalBio = document.getElementById('team-modal-bio');
-  const teamModalLink = document.getElementById('team-modal-link');
-  let lastTeamTrigger = null;
-
-  function openTeamModal(card) {
-    lastTeamTrigger = card;
-    teamModalAvatar.innerHTML = card.querySelector('.team-avatar').innerHTML;
-    teamModalName.textContent = card.dataset.name;
-    teamModalRole.textContent = card.dataset.role;
-    teamModalBio.textContent = card.dataset.bio;
-    if (card.dataset.url) {
-      teamModalLink.href = card.dataset.url;
-      teamModalLink.style.display = 'inline-flex';
-    } else {
-      teamModalLink.style.display = 'none';
-    }
-    teamModal.classList.add('is-open');
-    teamModal.setAttribute('aria-hidden', 'false');
-    teamModalPanel.querySelector('.team-modal-close').focus();
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeTeamModal() {
-    teamModal.classList.remove('is-open');
-    teamModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastTeamTrigger) lastTeamTrigger.focus();
-  }
-
-  document.querySelectorAll('.team-card').forEach((card) => {
-    card.addEventListener('click', () => openTeamModal(card));
-  });
-  teamModal.querySelectorAll('[data-close]').forEach((el) => {
-    el.addEventListener('click', closeTeamModal);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && teamModal.classList.contains('is-open')) closeTeamModal();
-  });
-</script>
 
 </body>
 </html>
