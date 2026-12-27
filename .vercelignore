@@ -11,9 +11,8 @@ screenshot.py
 package.json
 package-lock.json
 
-# Personal photos never linked from any page (the used one is
-# brand_assets/Website foto Mathieu.JPG, and the used family portrait is
-# brand_assets/processed/opa-kobus-portrait-bw.jpg)
+# Personal photos never linked from any page (the used ones are
+# brand_assets/team/mathieu.webp and brand_assets/processed/opa-kobus-portrait-bw.webp)
 Opa foto.JPG
 Opa_website.png
 

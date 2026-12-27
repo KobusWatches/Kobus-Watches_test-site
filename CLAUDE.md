@@ -52,3 +52,12 @@
 - Do not stop after one screenshot pass
 - Do not use `transition-all`
 - Do not use default Tailwind blue/indigo as primary color
+
+## Skill Precedence & Usage
+- My brand guidelines and direct instructions override every skill.
+- design-taste-frontend is the only skill that decides visual direction.
+- Emil Kowalski's skills are for small interactions; GSAP is only for scroll or complex animation.
+- Use shadcn for components, restyled to match the design.
+- Follow vercel-react-best-practices when writing React or Next.js code.
+- Before launch, run web-design-guidelines and the web quality skills.
+- Respect reduced-motion settings, and never trade speed or accessibility for decoration.

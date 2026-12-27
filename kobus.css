@@ -54,7 +54,11 @@ img{ max-width: 100%; display: block; }
   letter-spacing: -0.01em;
 }
 
-.h1, .h2, .h3, .h4{ font-family: 'Fraunces', Georgia, serif; font-variation-settings: "SOFT" 50, "WONK" 0; color: var(--kobus-ink); letter-spacing: -0.01em; margin: 0; }
+.h1, .h2, .h3, .h4{ font-family: 'Fraunces', Georgia, serif; font-variation-settings: "SOFT" 50, "WONK" 0; color: var(--kobus-ink); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.quote, .hero-content .hero-title{ text-wrap: balance; }
+
+/* Removes the double-tap zoom delay on interactive elements */
+a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: manipulation; }
 .h1{ font-weight: 350; font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem); line-height: 1.12; }
 .h2{ font-weight: 350; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem); line-height: 1.2; }
 .h3{ font-weight: 400; font-size: clamp(1.45rem, 1.25rem + 0.8vw, 2rem); line-height: 1.28; }
@@ -325,6 +329,9 @@ img{ max-width: 100%; display: block; }
 
 /* Stone surface */
 .card-stone{ background: var(--kobus-stone); }
+/* Brand grey is 4.3:1 on stone, just under WCAG AA — one step darker on stone only */
+.card-stone .caption, .card-stone .label,
+.site-footer .caption, .site-footer .social-links a{ color: #646460; }
 
 /* Footer — centered, ceremonial */
 .site-footer{ background: var(--kobus-stone); text-align: center; }
@@ -384,6 +391,7 @@ img{ max-width: 100%; display: block; }
   /* Long bios must scroll inside the panel on small screens, not clip */
   max-height: calc(100svh - 48px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: clamp(32px, 5vw, 48px);
   border-radius: 6px;

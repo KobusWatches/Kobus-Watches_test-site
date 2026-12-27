@@ -9,3 +9,11 @@ www.cavasino-watches.com_.png
 # working documents
 *.docx
 Blogposts/
+
+# raw photo sets — site-ready copies live in brand_assets/processed, sketches, textures
+brand_assets/Foto's Brussel/
+brand_assets/Selected photo's/
+design-references/
+
+# agent skills CLI lockfile (skills themselves live in .claude/)
+skills-lock.json
