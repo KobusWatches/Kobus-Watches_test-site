@@ -89,6 +89,13 @@ img{ max-width: 100%; display: block; }
 /* Form controls don't inherit fonts by default */
 button, input, select, textarea{ font-family: inherit; }
 
+/* Only loaded faces may render: never fake a bold or italic */
+html{ font-synthesis: none; }
+/* Bold maps onto loaded weights (no 700 exists): Medium in text, Black in Medium headings */
+/* body-prefixed so it beats Tailwind's preflight (`bolder`), which is injected after this file */
+body b, body strong{ font-weight: var(--weight-medium); }
+h1 b, h1 strong, h2 b, h2 strong, .h1 b, .h1 strong, .h2 b, .h2 strong{ font-weight: var(--weight-subhead); }
+
 h1, h2, h3, h4, .h1, .h2, .h3, .h4{ font-family: var(--font-sans); color: var(--kobus-ink); margin: 0; text-wrap: balance; }
 
 /* Headings — DM Sans Medium */
