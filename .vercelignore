@@ -10,6 +10,8 @@ screenshot.mjs
 screenshot.py
 package.json
 package-lock.json
+text-editor/
+Edit website text.command
 
 # Personal photos never linked from any page (the used ones are
 # brand_assets/team/mathieu.webp and brand_assets/processed/opa-kobus-portrait-bw.webp)

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website text — Kobus</title>
+<link rel="icon" href="/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,900&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FCFBF8; --ink:#141414; --navy:#1C3450; --stone:#EAE6DF;
+    --grey:#646460; --line:#DDD8D0; --paper:#F4F1EB;
+    --ok:#2F5D3A; --err:#8A2A1E;
+    --serif:'Fraunces', ui-serif, Georgia, serif; --sans:'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --top:64px;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{ background:var(--white); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5; }
+  button, input, textarea{ font:inherit; color:inherit; }
+  :focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
+
+  /* ---------- Top bar ---------- */
+  .top{ position:sticky; top:0; z-index:10; height:var(--top); display:flex; align-items:center; gap:20px;
+        padding:0 24px; background:var(--white); border-bottom:1px solid var(--line); }
+  .brand{ display:flex; align-items:baseline; gap:12px; margin-right:auto; }
+  .brand img{ height:18px; width:auto; transform:translateY(2px); }
+  .brand span{ font-family:var(--sans); font-size:18px; font-weight:500; letter-spacing:-0.01em; }
+  .status{ color:var(--grey); font-size:13px; white-space:nowrap; }
+  .status.is-error{ color:var(--err); }
+  .btn{ appearance:none; border:1px solid var(--ink); background:transparent; border-radius:999px; height:36px; padding:0 18px;
+        font-weight:500; font-size:13px; cursor:pointer; transition:transform 160ms var(--ease), opacity 160ms var(--ease); white-space:nowrap; }
+  .btn:hover{ opacity:.78; }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .btn[disabled]{ opacity:.4; cursor:default; transform:none; }
+  .pill{ display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; margin-left:8px;
+         border-radius:999px; background:#fff; color:var(--navy); font-size:11px; font-weight:600; }
+  .pill[hidden]{ display:none; }
+
+  /* ---------- Layout ---------- */
+  .app{ display:grid; grid-template-columns:240px minmax(0,1fr) minmax(0,1fr); height:calc(100vh - var(--top)); }
+  .rail{ border-right:1px solid var(--line); padding:20px 16px; overflow:auto; }
+  .list{ overflow:auto; padding:8px 40px 120px; }
+  .preview{ border-left:1px solid var(--line); background:var(--paper); display:flex; flex-direction:column; min-width:0; }
+
+  .search{ width:100%; height:38px; border:1px solid var(--line); border-radius:8px; background:#fff; padding:0 12px; margin-bottom:18px; }
+  .search:focus{ outline:2px solid var(--navy); outline-offset:0; border-color:transparent; }
+  .pages{ list-style:none; margin:0; padding:0; }
+  .page-btn{ display:flex; justify-content:space-between; gap:8px; width:100%; text-align:left; border:0; background:transparent; border-radius:8px;
+             padding:9px 10px; cursor:pointer; color:var(--ink); transition:background-color 140ms var(--ease); }
+  .page-btn:hover{ background:var(--stone); }
+  .page-btn:active{ transform:scale(.99); }
+  .page-btn[aria-current="true"]{ background:var(--stone); font-weight:500; }
+  .page-btn .count{ color:var(--grey); font-variant-numeric:tabular-nums; }
+  .rail-sep{ height:1px; background:var(--line); margin:12px 4px; }
+  .toggle{ display:flex; gap:10px; align-items:flex-start; padding:4px 6px; color:var(--grey); cursor:pointer; font-size:13px; }
+  .toggle input{ margin-top:3px; accent-color:var(--navy); }
+  .help{ color:var(--grey); font-size:12.5px; line-height:1.55; padding:0 6px; }
+  .help p{ margin:0 0 10px; }
+  .help kbd{ font-family:var(--sans); background:var(--stone); border-radius:4px; padding:0 5px; }
+
+  /* ---------- Text list ---------- */
+  .page-head{ padding:28px 0 8px; }
+  .page-head h1{ font-family:var(--sans); font-weight:500; font-size:30px; letter-spacing:-0.02em; line-height:1.15; margin:0 0 6px; }
+  .page-head p{ margin:0; color:var(--grey); max-width:60ch; }
+  .section{ margin-top:36px; }
+  .section > h2{ font-family:var(--sans); font-size:12px; font-weight:600; color:var(--grey); margin:0 0 10px;
+                 padding-bottom:8px; border-bottom:1px solid var(--line); }
+  .result-page{ font-family:var(--sans); font-size:20px; font-weight:500; margin:40px 0 0; }
+
+  .item{ position:relative; padding:14px 0 16px; border-bottom:1px solid transparent; }
+  .item + .item{ border-top:1px dashed var(--line); }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:6px; font-size:12px; color:var(--grey); }
+  .meta .kind{ font-weight:500; color:var(--ink); }
+  .tag{ border:1px solid var(--line); border-radius:999px; padding:0 8px; line-height:18px; font-size:11px; }
+  .meta .state{ margin-left:auto; }
+  .state.saved{ color:var(--ok); }
+  .state.error{ color:var(--err); }
+  .undo{ border:0; background:none; padding:0; color:var(--navy); text-decoration:underline; text-underline-offset:2px; cursor:pointer; font-size:12px; }
+  .undo:hover{ opacity:.7; }
+  .undo:active{ opacity:.5; }
+
+  textarea.field{ display:block; width:100%; resize:none; overflow:hidden; border:1px solid transparent; border-radius:8px;
+                  background:transparent; padding:8px 10px; margin-left:-10px; width:calc(100% + 20px);
+                  transition:background-color 140ms var(--ease), border-color 140ms var(--ease); }
+  textarea.field:hover{ background:#fff; border-color:var(--line); }
+  textarea.field:focus{ background:#fff; border-color:var(--navy); outline:none; box-shadow:0 0 0 3px rgba(28,52,80,.12); }
+  .item.is-changed textarea.field{ background:#fff; border-color:var(--line); }
+  .item.is-hidden textarea.field{ color:#4a4a46; }
+  .err-msg{ color:var(--err); font-size:12.5px; margin-top:6px; }
+
+  /* Fields borrow the type of the element they edit, so the list reads like the page */
+  .s-h1{ font-family:var(--sans); font-weight:500; font-size:28px; line-height:1.18; letter-spacing:-0.02em; }
+  .s-h2{ font-family:var(--sans); font-weight:500; font-size:23px; line-height:1.25; letter-spacing:-0.02em; }
+  .s-h3{ font-family:var(--sans); font-weight:900; font-size:20px; line-height:1.3; letter-spacing:0.005em; }
+  .s-h4{ font-family:var(--sans); font-weight:900; font-size:17px; line-height:1.3; letter-spacing:0.005em; }
+  .s-quote{ font-family:var(--serif); font-weight:400; font-size:20px; line-height:1.45; letter-spacing:-0.015em; }
+  .s-label{ font-family:var(--sans); font-weight:500; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
+  .s-ui{ font-family:var(--sans); font-weight:500; font-size:14px; }
+  .s-caption{ font-family:var(--sans); font-size:13.5px; line-height:1.57; color:var(--grey); }
+  .s-body{ font-family:var(--sans); font-size:15px; line-height:1.7; }
+
+  .empty{ color:var(--grey); padding:40px 0; }
+
+  /* ---------- Preview ---------- */
+  .preview-bar{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--white); }
+  .preview-bar .where{ margin-right:auto; color:var(--grey); font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .seg{ display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; }
+  .seg button{ border:0; background:transparent; border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; color:var(--grey); }
+  .seg button:hover{ color:var(--ink); }
+  .seg button:active{ transform:scale(.96); }
+  .seg button[aria-pressed="true"]{ background:var(--stone); color:var(--ink); font-weight:500; }
+  .link{ color:var(--navy); font-size:12.5px; text-underline-offset:2px; }
+  .link:hover{ opacity:.7; }
+  .frame-wrap{ flex:1; position:relative; overflow:hidden; padding:0; }
+  .frame-wrap.is-phone{ display:flex; justify-content:center; padding:16px 0; }
+  /* Desktop preview renders at a real 1280px width, scaled to fit the column */
+  iframe{ border:0; background:#fff; position:absolute; top:0; left:0; width:1280px; transform-origin:0 0; }
+  .frame-wrap.is-phone iframe{ position:static; transform:none !important; height:100% !important; }
+  .frame-wrap.is-phone iframe{ width:390px; border-radius:18px;
+         box-shadow:0 1px 2px rgba(20,20,20,.06), 0 12px 32px -12px rgba(28,52,80,.25); }
+
+  /* ---------- Publish dialog ---------- */
+  dialog{ border:0; border-radius:14px; padding:28px; width:min(480px, calc(100vw - 32px)); color:var(--ink); background:var(--white);
+          box-shadow:0 2px 6px rgba(20,20,20,.06), 0 30px 60px -20px rgba(28,52,80,.35); }
+  dialog::backdrop{ background:rgba(20,20,20,.35); }
+  dialog h2{ font-family:var(--sans); font-weight:500; font-size:24px; margin:0 0 8px; letter-spacing:-0.01em; }
+  dialog p{ margin:0 0 14px; color:var(--grey); }
+  dialog ul{ margin:0 0 18px; padding-left:18px; }
+  dialog label{ display:block; font-size:12.5px; color:var(--grey); margin-bottom:6px; }
+  dialog input{ width:100%; height:40px; border:1px solid var(--line); border-radius:8px; padding:0 12px; background:#fff; margin-bottom:20px; }
+  dialog .actions{ display:flex; justify-content:flex-end; gap:10px; }
+  dialog pre{ white-space:pre-wrap; font-size:12px; background:var(--stone); padding:10px; border-radius:8px; max-height:200px; overflow:auto; }
+
+  @media (max-width: 1100px){
+    .app{ grid-template-columns:200px minmax(0,1fr); }
+    .preview{ display:none; }
+    .list{ padding:8px 24px 120px; }
+  }
+  @media (max-width: 700px){
+    .app{ grid-template-columns:1fr; height:auto; }
+    .rail{ border-right:0; border-bottom:1px solid var(--line); }
+    .top{ padding:0 16px; gap:12px; }
+    .status{ display:none; }
+    .list{ padding:8px 16px 80px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="/brand_assets/processed/kobus-wordmark-black-alpha.png" alt="Kobus">
+    <span>Website text</span>
+  </div>
+  <span class="status" id="status" role="status" aria-live="polite">Loading…</span>
+  <button type="button" class="btn btn-primary" id="publish-btn">Publish to website<span class="pill" id="pending-pill" hidden></span></button>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="Pages">
+    <input type="search" class="search" id="search" placeholder="Search all text…" aria-label="Search all text" autocomplete="off" spellcheck="false">
+    <ul class="pages" id="pages"></ul>
+    <div class="rail-sep"></div>
+    <label class="toggle"><input type="checkbox" id="show-hidden" checked> Show text that isn't visible on the page (image descriptions, Google &amp; social)</label>
+    <div class="rail-sep"></div>
+    <div class="help">
+      <p>Click into any text and type. It saves by itself a second after you stop, and the preview updates.</p>
+      <p>Changes stay on this computer until you press <strong>Publish to website</strong>.</p>
+      <p><kbd>*word*</kbd> makes a word italic. <kbd>Enter</kbd> adds a line break in headings and paragraphs. For a new paragraph or section, ask Claude.</p>
+    </div>
+  </nav>
+
+  <main class="list" id="list" aria-live="off"></main>
+
+  <aside class="preview" aria-label="Preview">
+    <div class="preview-bar">
+      <span class="where" id="preview-where">Preview</span>
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" id="size-desktop" aria-pressed="true">Desktop</button>
+        <button type="button" id="size-phone" aria-pressed="false">Phone</button>
+      </div>
+      <a class="link" id="open-tab" href="/index.html" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="frame-wrap" id="frame-wrap">
+      <iframe id="frame" title="Page preview" src="about:blank"></iframe>
+    </div>
+  </aside>
+</div>
+
+<dialog id="publish-dialog" aria-labelledby="publish-title">
+  <div id="publish-body"></div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const state = { pages: [], items: [], page: 'index.html', query: '', showHidden: true,
+                  original: {}, pending: 0, unpublished: [] };
+  const timers = new Map();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('kobus-editor') || '{}');
+    if (saved.page) state.page = saved.page;
+    if (typeof saved.showHidden === 'boolean') state.showHidden = saved.showHidden;
+  } catch (e) {}
+  const remember = () => { try { localStorage.setItem('kobus-editor', JSON.stringify({ page: state.page, showHidden: state.showHidden })); } catch (e) {} };
+
+  const api = async (path, body) => {
+    const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Kobus-Editor': '1' }, body: JSON.stringify(body) } : {});
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw Object.assign(new Error(data.error || ('Request failed (' + res.status + ')')), { data });
+    return data;
+  };
+
+  const setStatus = (text, isError) => { const el = $('#status'); el.textContent = text; el.classList.toggle('is-error', !!isError); };
+  const pageName = (id) => (state.pages.find((p) => p.id === id) || {}).name || id;
+  const previewFile = (id) => (id === 'shared' ? 'index.html' : id);
+
+  function setUnpublished(files) {
+    state.unpublished = files || [];
+    const pill = $('#pending-pill');
+    pill.hidden = !state.unpublished.length;
+    pill.textContent = state.unpublished.length;
+    $('#publish-btn').setAttribute('aria-label', state.unpublished.length
+      ? 'Publish to website, ' + state.unpublished.length + ' changed file(s)' : 'Publish to website');
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderPages() {
+    const ul = $('#pages');
+    ul.innerHTML = '';
+    state.pages.forEach((p) => {
+      const n = state.items.filter((i) => i.page === p.id && (state.showHidden || !i.hidden)).length;
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'page-btn';
+      b.setAttribute('aria-current', String(!state.query && p.id === state.page));
+      b.innerHTML = '<span></span><span class="count"></span>';
+      b.firstChild.textContent = p.name;
+      b.lastChild.textContent = n;
+      b.addEventListener('click', () => {
+        state.page = p.id; state.query = ''; $('#search').value = '';
+        remember(); renderPages(); renderList(); loadPreview(previewFile(p.id));
+        $('#list').scrollTop = 0;
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  function renderList() {
+    const list = $('#list');
+    list.innerHTML = '';
+    const q = state.query.trim().toLowerCase();
+    let items = state.items.filter((i) => state.showHidden || !i.hidden);
+
+    if (q) {
+      items = items.filter((i) => i.text.toLowerCase().includes(q) || i.label.toLowerCase().includes(q));
+      const head = document.createElement('div');
+      head.className = 'page-head';
+      head.innerHTML = '<h1></h1><p></p>';
+      head.querySelector('h1').textContent = items.length ? 'Results for “' + state.query.trim() + '”' : 'No text matches “' + state.query.trim() + '”';
+      head.querySelector('p').textContent = items.length ? items.length + ' piece(s) of text, across all pages.' : 'Try a shorter word, or clear the search to browse by page.';
+      list.appendChild(head);
+      let lastPage = null;
+      items.forEach((it) => {
+        if (it.page !== lastPage) {
+          lastPage = it.page;
+          const h = document.createElement('h2'); h.className = 'result-page'; h.textContent = pageName(it.page);
+          list.appendChild(h);
+        }
+        list.appendChild(renderItem(it, true));
+      });
+      return;
+    }
+
+    items = items.filter((i) => i.page === state.page);
+    const head = document.createElement('div');
+    head.className = 'page-head';
+    head.innerHTML = '<h1></h1><p></p>';
+    head.querySelector('h1').textContent = pageName(state.page);
+    head.querySelector('p').textContent = state.page === 'shared'
+      ? 'Text that repeats across the site. One change here updates every page that uses it.'
+      : 'Every piece of text on this page, top to bottom.';
+    list.appendChild(head);
+
+    let section = null, wrap = null;
+    items.forEach((it) => {
+      if (it.section !== section) {
+        section = it.section;
+        wrap = document.createElement('section'); wrap.className = 'section';
+        const h = document.createElement('h2'); h.textContent = section;
+        wrap.appendChild(h); list.appendChild(wrap);
+      }
+      wrap.appendChild(renderItem(it, false));
+    });
+    if (!items.length) {
+      const e = document.createElement('p'); e.className = 'empty';
+      e.textContent = 'Nothing to edit here with the current filter.';
+      list.appendChild(e);
+    }
+  }
+
+  function placesNote(it) {
+    if (it.page === 'shared') {
+      const pages = it.files.filter((f) => f.endsWith('.html')).length;
+      return pages > 1 ? 'Used on ' + pages + ' pages' : '';
+    }
+    if (it.places > 1) {
+      if (/Name|Role/.test(it.label)) return 'Card & pop-up';
+      if (/title|description/i.test(it.label)) return 'Also used when shared on social media';
+      return 'Used in ' + it.places + ' places';
+    }
+    return '';
+  }
+
+  function renderItem(it, inSearch) {
+    const el = document.createElement('div');
+    el.className = 'item' + (it.hidden ? ' is-hidden' : '');
+    el.dataset.id = it.id;
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const kind = document.createElement('span'); kind.className = 'kind'; kind.textContent = it.label;
+    meta.appendChild(kind);
+    if (inSearch && it.section) { const s = document.createElement('span'); s.textContent = it.section; meta.appendChild(s); }
+    const note = placesNote(it);
+    if (note) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = note; meta.appendChild(t); }
+    if (it.hidden) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'Not visible on the page'; meta.appendChild(t); }
+    if (it.style === 'label') { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'Shown in capitals'; meta.appendChild(t); }
+    const st = document.createElement('span'); st.className = 'state'; meta.appendChild(st);
+    el.appendChild(meta);
+
+    const ta = document.createElement('textarea');
+    ta.className = 'field s-' + it.style;
+    ta.rows = 1;
+    ta.value = it.text;
+    ta.spellcheck = true;
+    ta.setAttribute('aria-label', it.label + (it.section ? ', ' + it.section : ''));
+    el.appendChild(ta);
+
+    if (!(it.id in state.original)) state.original[it.id] = it.text;
+    el._item = it;
+
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    requestAnimationFrame(grow);
+    ta.addEventListener('input', () => {
+      grow();
+      markChanged(el);
+      clearTimeout(timers.get(el));
+      timers.set(el, setTimeout(() => save(el), 900));
+      st.className = 'state'; st.textContent = 'Editing…';
+    });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !it.multiline) { e.preventDefault(); ta.blur(); }
+      if (e.key === 'Escape') ta.blur();
+    });
+    ta.addEventListener('blur', () => { if (ta.value !== el._item.text) { clearTimeout(timers.get(el)); save(el); } });
+    ta.addEventListener('focus', () => locate(el._item));
+    markChanged(el);
+    return el;
+  }
+
+  function markChanged(el) {
+    const id = el.dataset.id;
+    const orig = state.original[id];
+    const ta = el.querySelector('textarea');
+    const changed = orig !== undefined && ta.value !== orig;
+    el.classList.toggle('is-changed', changed);
+    let undo = el.querySelector('.undo');
+    if (changed && !undo) {
+      undo = document.createElement('button');
+      undo.type = 'button'; undo.className = 'undo'; undo.textContent = 'Undo my changes';
+      undo.addEventListener('click', () => {
+        ta.value = state.original[el.dataset.id];
+        ta.dispatchEvent(new Event('input'));
+        clearTimeout(timers.get(el)); save(el);
+      });
+      el.querySelector('.meta').insertBefore(undo, el.querySelector('.state'));
+    } else if (!changed && undo) undo.remove();
+  }
+
+  /* ---------- Saving ---------- */
+  async function save(el) {
+    const ta = el.querySelector('textarea');
+    const st = el.querySelector('.state');
+    const it = el._item;
+    const value = ta.value;
+    if (value === it.text) { st.className = 'state'; st.textContent = ''; return; }
+    el.querySelector('.err-msg')?.remove();
+    state.pending++;
+    setStatus('Saving…');
+    st.className = 'state'; st.textContent = 'Saving…';
+    try {
+      const res = await api('/api/save', { id: it.id, old: it.text, new: value });
+      const fresh = res.item;
+      const oldId = it.id;
+      if (fresh) {
+        state.original[fresh.id] = state.original[oldId];
+        const idx = state.items.findIndex((x) => x.id === oldId);
+        if (idx >= 0) state.items[idx] = fresh;
+        el._item = fresh; el.dataset.id = fresh.id;
+        // The server tidies typography (curly quotes, …). Show the stored version
+        // unless the person has kept typing since.
+        if (ta.value === value && document.activeElement !== ta) ta.value = fresh.text;
+      }
+      st.className = 'state saved'; st.textContent = 'Saved';
+      markChanged(el);
+      reloadPreview(fresh || it);
+      refreshStatus();
+    } catch (err) {
+      st.className = 'state error'; st.textContent = 'Not saved';
+      const m = document.createElement('div'); m.className = 'err-msg'; m.textContent = err.message;
+      el.appendChild(m);
+      setStatus('A change was not saved', true);
+    } finally {
+      state.pending--;
+      if (!state.pending && !document.querySelector('.state.error')) setStatus('All changes saved on this computer');
+    }
+  }
+
+  async function refreshStatus() {
+    try { const s = await api('/api/status'); setUnpublished(s.unpublished); } catch (e) {}
+  }
+
+  /* ---------- Preview ---------- */
+  let currentPreview = null, pendingLocate = null;
+  const frame = $('#frame');
+
+  function loadPreview(file) {
+    if (currentPreview === file) return;
+    currentPreview = file;
+    frame.src = '/' + file;
+    $('#open-tab').href = '/' + file;
+    $('#preview-where').textContent = 'Preview · ' + (state.pages.find((p) => p.id === file) || {}).name;
+  }
+
+  function reloadPreview(it) {
+    const doc = frame.contentDocument;
+    const y = doc ? frame.contentWindow.scrollY : 0;
+    const target = it.files.includes(currentPreview) ? currentPreview : previewFile(it.page === 'shared' ? currentPreview || 'index.html' : it.page);
+    frame.addEventListener('load', () => { frame.contentWindow.scrollTo(0, y); locate(it, true); }, { once: true });
+    if (target !== currentPreview) { currentPreview = null; loadPreview(target); }
+    else frame.contentWindow.location.reload();
+  }
+
+  frame.addEventListener('load', () => {
+    try {
+      const d = frame.contentDocument;
+      const s = d.createElement('style');
+      // Show everything immediately in the preview (no scroll reveals) and style the highlight
+      s.textContent = '.reveal,.load-fade{opacity:1!important;transform:none!important;animation:none!important}' +
+        '.kobus-edit-hit{outline:2px solid #1C3450!important;outline-offset:6px!important;border-radius:2px;transition:outline-color .6s}';
+      d.head.appendChild(s);
+      if (pendingLocate) { const p = pendingLocate; pendingLocate = null; locate(p); }
+    } catch (e) {}
+  });
+
+  const norm = (s) => (s || '').replace(/\*/g, '').replace(/\s+/g, '').toLowerCase();
+
+  function locate(it, quiet) {
+    if (!it) return;
+    if (!quiet) {
+      const want = it.files.includes(currentPreview) ? currentPreview : previewFile(it.page === 'shared' ? (currentPreview || 'index.html') : it.page);
+      if (want !== currentPreview) { pendingLocate = it; loadPreview(want); return; }
+    }
+    let d;
+    try { d = frame.contentDocument; } catch (e) { return; }
+    if (!d || !d.body) return;
+    const target = norm(it.text);
+    let hit = null;
+    if (/Image description/.test(it.label)) {
+      hit = [...d.querySelectorAll('img[alt]')].find((img) => norm(img.alt) === target);
+    } else if (/Bio/.test(it.label)) {
+      hit = [...d.querySelectorAll('[data-bio]')].find((n) => norm(n.dataset.bio) === target);
+    } else if (!it.hidden) {
+      const candidates = [...d.body.querySelectorAll('*')].filter((n) => norm(n.textContent) === target && n.getClientRects().length);
+      hit = candidates.find((n) => ![...n.children].some((c) => norm(c.textContent) === target)) || candidates[0];
+    }
+    if (!hit) return;
+    hit.scrollIntoView({ block: 'center', behavior: reduceMotion || quiet ? 'auto' : 'smooth' });
+    hit.classList.add('kobus-edit-hit');
+    setTimeout(() => hit.classList.remove('kobus-edit-hit'), 1600);
+  }
+
+  $('#size-desktop').addEventListener('click', () => setSize(false));
+  $('#size-phone').addEventListener('click', () => setSize(true));
+  function setSize(phone) {
+    $('#frame-wrap').classList.toggle('is-phone', phone);
+    $('#size-desktop').setAttribute('aria-pressed', String(!phone));
+    $('#size-phone').setAttribute('aria-pressed', String(phone));
+    fitFrame();
+  }
+  function fitFrame() {
+    const wrap = $('#frame-wrap');
+    if (wrap.classList.contains('is-phone')) return;
+    const scale = wrap.clientWidth / 1280;
+    frame.style.transform = 'scale(' + scale + ')';
+    frame.style.height = (wrap.clientHeight / scale) + 'px';
+  }
+  new ResizeObserver(fitFrame).observe($('#frame-wrap'));
+
+  /* ---------- Search & filter ---------- */
+  let searchTimer;
+  $('#search').addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { state.query = e.target.value; renderPages(); renderList(); }, 150);
+  });
+  $('#show-hidden').addEventListener('change', (e) => { state.showHidden = e.target.checked; remember(); renderPages(); renderList(); });
+
+  /* ---------- Publish ---------- */
+  const dlg = $('#publish-dialog');
+  const body = $('#publish-body');
+  const FILE_NAMES = { 'index.html': 'Home', 'about.html': 'About', 'blog.html': 'Journal',
+    'journal-why-start-a-watch-brand.html': 'Article: Why start a watch brand?', 'signup.html': 'Sign up', 'kobus.js': 'Sign-up button (script)' };
+
+  $('#publish-btn').addEventListener('click', async () => {
+    if (state.pending) { setStatus('Wait a moment, still saving…'); return; }
+    await refreshStatus();
+    if (!state.unpublished.length) {
+      body.innerHTML = '<h2>Nothing to publish</h2><p>The live site already shows the text you see here.</p><div class="actions"><button type="button" class="btn" data-close>Close</button></div>';
+    } else {
+      body.innerHTML = '<h2>Publish to kobuswatches.com?</h2><p>These pages have changes that aren’t live yet:</p><ul id="pub-files"></ul>' +
+        '<label for="pub-msg">What did you change? (optional, for your own history)</label>' +
+        '<input id="pub-msg" type="text" placeholder="e.g. Rewrote the homepage intro" autocomplete="off">' +
+        '<div class="actions"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn btn-primary" id="pub-go">Publish</button></div>';
+      const ul = body.querySelector('#pub-files');
+      state.unpublished.forEach((f) => { const li = document.createElement('li'); li.textContent = FILE_NAMES[f] || f; ul.appendChild(li); });
+      body.querySelector('#pub-go').addEventListener('click', doPublish);
+    }
+    body.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.showModal();
+  });
+
+  async function doPublish() {
+    const go = body.querySelector('#pub-go');
+    const msg = body.querySelector('#pub-msg').value;
+    go.disabled = true; go.textContent = 'Publishing…';
+    try {
+      const r = await api('/api/publish', { message: msg });
+      body.innerHTML = '<h2>' + (r.published ? 'Published' : 'Nothing to publish') + '</h2><p></p><div class="actions"><button type="button" class="btn btn-primary" data-close>Done</button></div>';
+      body.querySelector('p').textContent = r.message;
+    } catch (err) {
+      body.innerHTML = '<h2>Not published</h2><pre></pre><p>Your text is still saved on this computer.</p><div class="actions"><button type="button" class="btn" data-close>Close</button></div>';
+      body.querySelector('pre').textContent = err.message;
+    }
+    body.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    refreshStatus();
+  }
+
+  window.addEventListener('beforeunload', (e) => {
+    if (state.pending || [...timers.values()].length && document.querySelector('.state') && [...document.querySelectorAll('.state')].some((s) => s.textContent === 'Editing…')) {
+      e.preventDefault(); e.returnValue = '';
+    }
+  });
+
+  /* ---------- Start ---------- */
+  (async () => {
+    try {
+      const data = await api('/api/content');
+      state.pages = data.pages; state.items = data.items;
+      if (!state.pages.some((p) => p.id === state.page)) state.page = 'index.html';
+      $('#show-hidden').checked = state.showHidden;
+      setUnpublished(data.unpublished);
+      renderPages(); renderList(); loadPreview(previewFile(state.page));
+      setStatus(data.items.length + ' pieces of text');
+    } catch (err) {
+      setStatus('Couldn’t load the text: ' + err.message, true);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

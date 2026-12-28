@@ -38,7 +38,7 @@
 ## Anti-Generic Guardrails
 - **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
 - **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
-- **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
+- **Typography:** Follow the Kobus brand type system — DM Sans 400 (body), 500 (h1/h2), 900 (h3/h4), with Fraunces 400 reserved for `.feature-heading`; single-family contrast comes from weight, size and optical size. Tokens live in `kobus.css` `:root` (`--font-sans`, `--font-serif`, `--weight-*`) — use them, never hard-code families. Tracking ≈ `-0.02em` on large headings, `≥ 0` on heavy (900) subheads, generous line-height (`1.7`) on body. Don't synthesize styles that aren't loaded (no faux italic/bold). Visual level (`.h1`–`.h4` class) decides size and weight; the HTML tag stays semantic.
 - **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
 - **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
