@@ -115,6 +115,9 @@ h3, h4, .h3, .h4{ font-weight: var(--weight-subhead); letter-spacing: 0.005em; }
 
 .quote, .hero-content .hero-title{ text-wrap: balance; }
 
+/* First-person passages are set as a quote: italic (DM Sans 400 italic / Fraunces 400 italic are loaded) */
+.first-person, .feature-heading.first-person{ font-style: italic; }
+
 /* Removes the double-tap zoom delay on interactive elements */
 a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: manipulation; }
 .h1{ font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem); line-height: 1.12; }
@@ -132,12 +135,12 @@ a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: 
   font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.375rem);
   line-height: 1.45;
   color: var(--kobus-ink);
-  max-width: 24em;
+  max-width: 34em;
   margin: 0 auto;
 }
 
 /* Layout */
-.container{ max-width: 1200px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.container{ max-width: 1920px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .section{ padding-top: var(--section-v); padding-bottom: var(--section-v); }
 .section-centered{ text-align: center; }
 .section-centered .body-text{ margin-left: auto; margin-right: auto; }
@@ -261,25 +264,22 @@ a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: 
 .site-header.menu-open .nav-link{ color: var(--kobus-ink); }
 
 /* ---------------------------------------------------------------------------
-   Photography — every photo is shown whole, at its own aspect ratio.
-   The container takes its shape from the image (width:100%; height:auto);
-   nothing is cropped, zoomed, letterboxed or stretched. Each figure carries
-   two custom properties set inline:
-     --r    the image's native width / height
-     --max  the served file's pixel width (never displayed wider than that)
-   Width is capped so the whole photo fits below the header in one view.
+   Photography — every photo spans the full width of the page.
+   Each figure carries --r (the image's native width / height). Height follows
+   that ratio, but is capped at 16:10 (62.5vw) so tall photos are trimmed a
+   little top and bottom (object-fit: cover) instead of towering over the page.
+   Heroes are additionally capped to the viewport below the header.
    --------------------------------------------------------------------------- */
-.figure{
-  --max: 100vw;
-  width: min(100%, calc((100svh - var(--header-h)) * var(--r)), var(--max));
-  margin: 0 auto;
-}
-/* A capped photo must not butt against a stone section — let it sit on the page */
-.figure:has(+ .card-stone){ margin-bottom: clamp(56px, 8vw, 110px); }
-.card-stone + .figure{ margin-top: clamp(56px, 8vw, 110px); }
+.figure{ width: 100%; margin: 0; }
 .figure img,
 .hero-split__media img,
-.signup-photo img{ display: block; width: 100%; height: auto; }
+.signup-photo img{
+  display: block; width: 100%; height: auto;
+  aspect-ratio: var(--r);
+  max-height: 62.5vw;
+  object-fit: cover;
+}
+.figure--hero img{ max-height: min(62.5vw, calc(100svh - var(--header-h))); }
 
 /* Quote laid over a photo: the scrim covers exactly the image, nothing more */
 .figure--overlay{ position: relative; }
@@ -325,12 +325,9 @@ a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: 
 }
 .hero-split .link-line{ margin-top: clamp(28px, 4vh, 44px); }
 @media (min-width: 768px){
-  .hero-split{ grid-template-columns: 1fr auto; align-items: center; }
-  .hero-split__media{
-    --max: 100vw;
-    order: 2;
-    width: min(50vw, calc((100svh - var(--header-h)) * var(--r)), var(--max));
-  }
+  .hero-split{ grid-template-columns: 1fr 1fr; align-items: center; }
+  .hero-split__media{ order: 2; }
+  .hero-split__media img{ max-height: calc(100svh - var(--header-h)); }
   .hero-split__text .hero-title{ font-size: clamp(2.4rem, 1rem + 2.6vw, 3.75rem); }
 }
 
@@ -441,7 +438,7 @@ a.journal-row:active .h3{ opacity: 0.55; }
 a.journal-row:focus-visible{ outline: 2px solid var(--kobus-ink); outline-offset: 6px; }
 
 /* Article pages */
-.article-body{ max-width: 36rem; margin: 0 auto; }
+.article-body{ max-width: 44rem; margin: 0 auto; }
 .article-body p{ text-align: justify; }
 .article-body p + p{ margin-top: 1.25rem; }
 
@@ -476,12 +473,9 @@ a.journal-row:focus-visible{ outline: 2px solid var(--kobus-ink); outline-offset
 .signup-split{ display: grid; }
 .signup-photo{ margin: 0; }
 @media (min-width: 768px){
-  .signup-split{ grid-template-columns: auto 1fr; align-items: center; min-height: calc(100svh - var(--header-h)); }
-  .signup-photo{
-    --max: 100vw;
-    order: -1;
-    width: min(50vw, calc((100svh - var(--header-h)) * var(--r)), var(--max));
-  }
+  .signup-split{ grid-template-columns: 1fr 1fr; align-items: center; min-height: calc(100svh - var(--header-h)); }
+  .signup-photo{ order: -1; }
+  .signup-photo img{ max-height: calc(100svh - var(--header-h)); }
 }
 
 /* Form */
