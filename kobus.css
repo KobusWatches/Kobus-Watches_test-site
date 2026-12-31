@@ -281,6 +281,12 @@ a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: 
 }
 .figure--hero img{ max-height: min(62.5vw, calc(100svh - var(--header-h))); }
 
+/* Journal article photos: inside the text column, native ratio, never cropped.
+   Width shrinks so the photo is never taller than ~65% of the screen. */
+.article-figure{ margin: clamp(2.5rem, 5vw, 3.5rem) auto; width: min(100%, calc(65svh * var(--r))); }
+.article-figure img{ display: block; width: 100%; height: auto; }
+.article-figure figcaption{ text-align: center; margin-top: 16px; }
+
 /* Quote laid over a photo: the scrim covers exactly the image, nothing more */
 .figure--overlay{ position: relative; }
 .figure--overlay::after{
