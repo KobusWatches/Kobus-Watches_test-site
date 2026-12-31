@@ -331,6 +331,29 @@ a, button, .btn, .link-line, .nav-link, .menu-toggle, .team-card{ touch-action: 
   .hero-split__text .hero-title{ font-size: clamp(2.4rem, 1rem + 2.6vw, 3.75rem); }
 }
 
+/* About hero — the portrait photo is shown whole, never cropped.
+   Phone: the photo spans the width and the title sits over it.
+   768px and up: the photo keeps its own ratio beside the title, as tall as
+   the view below the header allows, and the text takes the rest. */
+.hero-split--whole .hero-split__media img{ aspect-ratio: auto; max-height: none; object-fit: fill; }
+@media (max-width: 767px){
+  .hero-split--whole{ position: relative; }
+  .hero-split--whole .hero-split__media{ position: relative; }
+  .hero-split--whole .hero-split__media::after{
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 55% at 50% 50%, rgba(10,10,10,0.50), rgba(10,10,10,0.25));
+  }
+  .hero-split--whole .hero-split__text{ position: absolute; inset: 0; z-index: 1; padding-top: 0; padding-bottom: 0; }
+  .hero-split--whole .hero-title,
+  .hero-split--whole .link-line{ color: var(--kobus-white); }
+  .hero-split--whole .link-line:focus-visible{ outline-color: var(--kobus-white); }
+}
+@media (min-width: 768px){
+  .hero-split--whole{ grid-template-columns: 1fr auto; }
+  .hero-split--whole .hero-split__media{ width: min(50vw, calc((100svh - var(--header-h)) * var(--r))); }
+  .hero-split--whole .hero-split__media img{ max-height: none; }
+}
+
 /* Page header for an inner page whose photo follows the title */
 .page-intro{ padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(40px, 5vw, 64px); }
 

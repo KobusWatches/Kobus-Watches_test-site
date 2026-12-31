@@ -29,6 +29,7 @@ PAGES = [
     ("about.html", "About"),
     ("blog.html", "Journal"),
     ("journal-why-start-a-watch-brand.html", "Article: Why start a watch brand?"),
+    ("journal-why-art-nouveau.html", "Article: Why Art Nouveau?"),
     ("signup.html", "Sign up"),
 ]
 JS_FILE = "kobus.js"
